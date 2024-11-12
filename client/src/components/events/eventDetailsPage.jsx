@@ -9,10 +9,16 @@ export function EventDetailsPage({ events }) {
 
   return (
     <div>
-      <h2>Details for event {id}</h2>
+      <h1>Details for {event.description}</h1>
       <div>
-        <strong>Description </strong>
+        <strong>Description: </strong>
         <span>{event.description}</span>
+        <br />
+        <strong>Where: </strong>
+        <span>{event.location}</span>
+        <br />
+        <strong>Date: </strong>
+        <span>{event.time}</span>
       </div>
       <br />
       <div>

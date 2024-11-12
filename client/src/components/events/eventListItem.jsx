@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 export function EventListItem({
-  event: { id, completed, description },
+  event: { id, completed, description, location, time },
   onCompleted,
   onChange,
 }) {
@@ -14,7 +14,16 @@ export function EventListItem({
           checked={completed}
           onChange={() => onCompleted(id)}
         />
-        {description} <br />
+        <div>
+          <strong>Description: </strong>
+          <span>{description}</span>
+          <br />
+          <strong>Where: </strong>
+          <span>{location}</span>
+          <br />
+          <strong>Date: </strong>
+          <span>{time}</span>
+        </div>
       </div>
       <div>
         <a

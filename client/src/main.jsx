@@ -1,5 +1,12 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { EventsApplication } from "./components/app/eventsApplication";
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<h1>Hello React</h1>);
+const root = createRoot(document.getElementById("root"));
+
+root.render(
+  <BrowserRouter>
+    <EventsApplication />
+  </BrowserRouter>,
+);

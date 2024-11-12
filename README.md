@@ -15,7 +15,7 @@
 
 ## Egenutfylling av tekniske krav
 
-- [ ] Oppsett av package.json, vite, express, prettier
+- [x] Oppsett av package.json, vite, express, prettier
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [ ] React Router
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
@@ -23,7 +23,7 @@
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [ ] Kommunikasjon mellom frontend (React) og backend (Express)
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
-- [ ] Deployment til Heroku
+- [x] Deployment til Heroku
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [ ] Bruk av MongoDB
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_

@@ -16,11 +16,6 @@ export function EventDetailsPage({ events }) {
       </div>
       <br />
       <div>
-        <strong>Done? </strong>
-        <span>{event.completed ? "true" : "false"}</span>
-      </div>
-      <br />
-      <div>
         <Link to={"/"}>Show all events</Link>
       </div>
     </div>

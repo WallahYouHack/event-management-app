@@ -6,7 +6,6 @@ import "./index.css";
 
 export function EventsApplication() {
   const [events, setEvents] = useState([]);
-
   const [editingEventId, setEditingEventId] = useState();
   const activeEvent = events.find((e) => e.id === editingEventId);
 

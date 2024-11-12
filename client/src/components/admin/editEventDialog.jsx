@@ -28,15 +28,20 @@ export function EditEventDialog({ event, onUpdateEvent, onClose }) {
   return (
     <dialog ref={dialogRef}>
       <form onSubmit={handleSubmit}>
-        <h2>Updating {event?.description}</h2>
+        <h2>Updating Description</h2>
         <input
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
-        <h2>Updating {event?.location}</h2>
+        <h2>Updating Location</h2>
         <input value={location} onChange={(e) => setLocation(e.target.value)} />
-        <h2>Updating {event?.time}</h2>
-        <input value={time} onChange={(e) => setTime(e.target.value)} />
+        <h2>Updating Time</h2>
+        <input
+          type={"datetime-local"}
+          value={time}
+          onChange={(e) => setTime(e.target.value)}
+        />
+        <br />
         <br />
         <button>Update</button>
       </form>

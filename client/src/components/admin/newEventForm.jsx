@@ -9,6 +9,8 @@ export function NewEventForm({ onAddEvent }) {
     e.preventDefault();
     onAddEvent({ description, completed: false, location, time });
     setDescription("");
+    setLocation("");
+    setTime("");
   }
 
   return (
@@ -26,14 +28,13 @@ export function NewEventForm({ onAddEvent }) {
           value={location}
           placeholder={"location"}
           onChange={(e) => setLocation(e.target.value)}
-          autoFocus={true}
         />
         <br />
         <input
+          type={"datetime-local"}
           value={time}
           placeholder={"time"}
           onChange={(e) => setTime(e.target.value)}
-          autoFocus={true}
         />
         <br />
         <button>Add</button>

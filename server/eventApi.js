@@ -3,23 +3,23 @@ import express from "express";
 const events = [
   {
     id: 1,
-    description: "Event1",
+    description: "Football match",
     completed: false,
-    location: "HK",
+    location: "Viking stadium",
     time: "2000-01-01",
   },
   {
     id: 2,
-    description: "Event2",
+    description: "Birthday celebration",
     completed: false,
-    location: "HK",
+    location: "Home",
     time: "2000-01-01",
   },
   {
     id: 3,
-    description: "Event3",
+    description: "Lecture",
     completed: true,
-    location: "KH",
+    location: "Høyskolen Kristiania",
     time: "2020-01-01",
   },
 ];

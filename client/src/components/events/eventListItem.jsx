@@ -26,6 +26,7 @@ export function EventListItem({
         </div>
       </div>
       <div>
+        {/*Fjern denne for annonyme og brukere, kun admin kan dette*/}
         <a
           href={"#"}
           onClick={(e) => {

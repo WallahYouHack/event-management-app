@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { EventFrontPage } from "../events/eventFrontPage";
 import { Route, Routes } from "react-router-dom";
 import { EventDetailsPage } from "../events/eventDetailsPage";
+import { AnonymousEventPage } from "../events/AnonymousEventPage";
 import "./index.css";
 
 export function EventsApplication() {
@@ -60,8 +61,9 @@ export function EventsApplication() {
 
   return (
     <Routes>
+      <Route path="/" element={<AnonymousEventPage />} />
       <Route
-        path={"/"}
+        path={"/main"}
         element={
           <EventFrontPage
             onUpdateEvent={handleUpdateEvent}
@@ -78,6 +80,7 @@ export function EventsApplication() {
         path={"/events/:id"}
         element={<EventDetailsPage events={events} />}
       />
+
       <Route path={"*"} element={<h2>Not found</h2>} />
     </Routes>
   );

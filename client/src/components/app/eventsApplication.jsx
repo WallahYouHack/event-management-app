@@ -4,6 +4,7 @@ import { Route, Routes } from "react-router-dom";
 import { EventDetailsPage } from "../events/eventDetailsPage";
 import { AnonymousEventPage } from "../events/AnonymousEventPage";
 import "./index.css";
+import { UserEventFrontPage } from "../events/userEventFrontPage";
 
 export function EventsApplication() {
   const [events, setEvents] = useState([]);
@@ -73,6 +74,16 @@ export function EventsApplication() {
             events={events}
             activeEvent={activeEvent}
             onClose={handleCloseDialog}
+          />
+        }
+      />
+      <Route
+        path={"/main/user"}
+        element={
+          <UserEventFrontPage
+            onEventCompleted={handleEventCompleted}
+            events={events}
+            activeEvent={activeEvent}
           />
         }
       />

@@ -14,7 +14,7 @@ export function EditEventDialog({ event, onUpdateEvent, onClose }) {
     if (event) {
       setDescription(event.description);
       setLocation(event.location);
-      setTime(event.Time);
+      setTime(event.time);
       dialogRef.current.showModal();
     }
   }, [event?.id]);

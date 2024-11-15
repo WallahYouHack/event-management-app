@@ -4,6 +4,7 @@ import { Route, Routes } from "react-router-dom";
 import { EventDetailsPage } from "../events/eventDetailsPage";
 import { AnonymousEventPage } from "../events/AnonymousEventPage";
 import "./index.css";
+import { UserEventPage } from "./userEventPage";
 
 export function EventsApplication() {
   const [events, setEvents] = useState([]);
@@ -63,7 +64,7 @@ export function EventsApplication() {
     <Routes>
       <Route path="/" element={<AnonymousEventPage />} />
       <Route
-        path={"/main"}
+        path={"/admin"}
         element={
           <EventFrontPage
             onUpdateEvent={handleUpdateEvent}
@@ -78,6 +79,12 @@ export function EventsApplication() {
       />
       <Route
         path={"/events/:id"}
+        element={<EventDetailsPage events={events} />}
+      />
+
+      <Route path="/user" element={<UserEventPage />} />
+      <Route
+        path={"/user-events/:id"}
         element={<EventDetailsPage events={events} />}
       />
 

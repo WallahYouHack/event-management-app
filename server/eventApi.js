@@ -1,53 +1,67 @@
 import express from "express";
+import { Db } from "mongodb";
 
-const events = [
-  {
-    id: 1,
-    description: "Football match",
-    completed: false,
-    location: "Viking stadium",
-    time: "2000-01-01",
-  },
-  {
-    id: 2,
-    description: "Birthday celebration",
-    completed: false,
-    location: "Home",
-    time: "2000-01-01",
-  },
-  {
-    id: 3,
-    description: "Lecture",
-    completed: true,
-    location: "Høyskolen Kristiania",
-    time: "2020-01-01",
-  },
-];
+const cloneEvents = [];
 
-export const eventApi = new express.Router();
-eventApi.get("/api/event", (req, res) => {
-  res.send(events);
-});
+export function eventApi(db) {
+  const router = express.Router();
 
-eventApi.post("/api/event", (req, res) => {
-  const { description, completed, location, time } = req.body;
-  events.push({
-    id: events.length + 1,
-    description,
-    completed,
-    location,
-    time,
+  router.get("/api/event", async (req, res) => {
+    const events = await db.collection("events").find({}).toArray();
+    res.send(events);
+    cloneEvents.length = 0;
+    cloneEvents.push(...events);
   });
-  res.sendStatus(201);
-});
-eventApi.put("/api/event/:id", (req, res) => {
-  const { id } = req.params;
-  const { completed, description, location, time } = req.body;
-  // noinspection EqualityComparisonWithCoercionJS
-  const index = events.findIndex((t) => t.id == id);
-  if (completed) events[index].completed = completed;
-  if (description) events[index].description = description;
-  if (location) events[index].location = location;
-  if (time) events[index].time = time;
-  res.sendStatus(201);
-});
+
+  router.post("/api/event", async (req, res) => {
+    const { description, completed, location, time } = req.body;
+
+    try {
+      // Use cloneEvents.length + 1 to assign a unique id
+      const newId = cloneEvents.length + 1;
+
+      // Insert the new event into MongoDB
+      const result = await db
+        .collection("events")
+        .insertOne({ id: newId, description, completed, location, time });
+
+      // Add the new event to cloneEvents to keep it in sync
+      cloneEvents.push({ id: newId, description, completed, location, time });
+
+      res.status(201).send(result); // Send back the newly created event
+    } catch (error) {
+      console.error("Error inserting event:", error);
+      res.status(500).send("Failed to insert event");
+    }
+  });
+
+  // make this shorter possibly-- rohit
+  router.put("/api/event/:id", async (req, res) => {
+    const { id } = req.params;
+    const { completed, description, location, time } = req.body;
+    try {
+      // Build the update object dynamically based on provided fields
+      const updateFields = {};
+      if (completed !== undefined) updateFields.completed = completed;
+      if (description) updateFields.description = description;
+      if (location) updateFields.location = location;
+      if (time) updateFields.time = time;
+
+      // Use MongoDB's updateOne to update the document by `id`
+      const result = await db.collection("events").updateOne(
+        { id: parseInt(id) }, // Find document by `id`
+        { $set: updateFields }, // Update only specified fields
+      );
+
+      if (result.matchedCount === 0) {
+        res.status(404).send("Event not found"); // No document matched the `id`
+      } else {
+        res.sendStatus(200); // Successfully updated
+      }
+    } catch (error) {
+      console.error("Error updating event:", error);
+      res.status(500).send("Failed to update event");
+    }
+  });
+  return router;
+}

@@ -2,7 +2,6 @@ import { EventList } from "./eventList";
 import { NewEventForm } from "../admin/newEventForm";
 import { EditEventDialog } from "../admin/editEventDialog";
 import React from "react";
-import { Link } from "react-router-dom";
 
 export function EventFrontPage({
   events,
@@ -29,12 +28,6 @@ export function EventFrontPage({
         onEventCompleted={onEventCompleted}
         onChangeEvent={onChangeEvent}
       />
-      <Link to={``}>
-        <p>Login in with google</p>
-      </Link>
-      <Link>
-        <p>Login in as admin</p>
-      </Link>
     </div>
   );
 }

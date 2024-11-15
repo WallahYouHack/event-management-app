@@ -22,7 +22,7 @@ export function EventDetailsPage({ events }) {
       </div>
       <br />
       <div>
-        <Link to={"/"}>Show all events</Link>
+        <Link to={"/main"}>Show all events</Link>
       </div>
     </div>
   );

@@ -25,11 +25,12 @@ export function AnonymousEventPage() {
           </p>
         ))}
       </div>
-      <Link to="/admin">
-        <button>Login as organizer</button>
+      <Link to="/main">
+        <button>Log in as Admin</button>
       </Link>
-      <Link to="/user">
-        <button>Login as a user</button>
+      <br />
+      <Link to="/main/user">
+        <button>Log in as user</button>
       </Link>
     </div>
   );

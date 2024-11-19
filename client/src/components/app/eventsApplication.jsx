@@ -5,6 +5,7 @@ import { EventDetailsPage } from "../events/eventDetailsPage";
 import { AnonymousEventPage } from "../events/AnonymousEventPage";
 import "./index.css";
 import { UserEventFrontPage } from "../events/userEventFrontPage";
+import { LoginCallback } from "./loginCallback";
 
 export function EventsApplication() {
   const [events, setEvents] = useState([]);
@@ -63,6 +64,7 @@ export function EventsApplication() {
   return (
     <Routes>
       <Route path="/" element={<AnonymousEventPage />} />
+      <Route path={"/login/:provider/callback"} element={<LoginCallback />} />
       <Route
         path={"/main"}
         element={

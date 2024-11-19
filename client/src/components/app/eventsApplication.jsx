@@ -64,7 +64,6 @@ export function EventsApplication() {
   return (
     <Routes>
       <Route path="/" element={<AnonymousEventPage />} />
-      <Route path={"/login/:provider/callback"} element={<LoginCallback />} />
       <Route
         path={"/main"}
         element={
@@ -93,7 +92,7 @@ export function EventsApplication() {
         path={"/events/:id"}
         element={<EventDetailsPage events={events} />}
       />
-
+      <Route path={"/login/:provider/callback"} element={<LoginCallback />} />
       <Route path={"*"} element={<h2>Not found</h2>} />
     </Routes>
   );

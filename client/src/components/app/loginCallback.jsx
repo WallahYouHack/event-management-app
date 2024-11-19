@@ -17,7 +17,7 @@ export function LoginCallback() {
       },
     });
     if (res.ok) {
-      navigate("/");
+      navigate("/main/user");
     }
   }
 

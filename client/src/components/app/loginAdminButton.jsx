@@ -11,7 +11,7 @@ export function LoginAdminButton() {
     const configuration = await fetch(discoveryEndpoint);
     const { authorization_endpoint } = await configuration.json();
     const parameters = {
-      response_type: "code",
+      response_type: "token",
       scope: "profile email",
       redirect_uri: window.location.origin + "/login/google/callback",
       client_id,

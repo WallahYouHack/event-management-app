@@ -53,27 +53,27 @@ app.use((req, res, next) => {
 });
 
 app.get("/api/userinfo", async (req, res) => {
-  const { access_token, discovery_endpoint } = req.cookies;
+  const { access_token } = req.cookies;
 
   if (access_token) {
-    const configuration = await fetch(discovery_endpoint);
+    const discoveryEndpoint =
+      "https://accounts.google.com/.well-known/openid-configuration";
+    const configuration = await fetch(discoveryEndpoint);
     const { userinfo_endpoint } = await configuration.json();
-    console.log({ discovery_endpoint, userinfo_endpoint });
     const userinfoRes = await fetch(userinfo_endpoint, {
       headers: {
         Authorization: `Bearer ${access_token}`,
       },
     });
-    res.status(userinfoRes.status).json(await userinfoRes.json());
+    res.json(await userinfoRes.json());
     return;
   }
 
   res.sendStatus(401); // unauthorized
 });
 app.post("/api/login", (req, res) => {
-  const { access_token, discovery_endpoint } = req.body;
+  const { access_token } = req.body;
   res.cookie("access_token", access_token);
-  res.cookie("discovery_endpoint", discovery_endpoint);
   res.sendStatus(201);
 });
 

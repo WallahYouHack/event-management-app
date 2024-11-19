@@ -19,6 +19,12 @@ export function UserEventFrontPage({
     }
   }
 
+  function logout() {
+    document.cookie =
+      "access_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    window.location.reload();
+  }
+
   useEffect(() => {
     loadUser();
   }, []);
@@ -37,6 +43,7 @@ export function UserEventFrontPage({
     return (
       <>
         <div>Email: {user.email}</div>
+
         <img src={user.picture} />
         <div>
           <h1>Welcome {user.name}! Here are your events.</h1>
@@ -46,6 +53,10 @@ export function UserEventFrontPage({
             onChangeEvent={onChangeEvent}
           />
         </div>
+        <br />
+        <br />
+        <br />
+        <a href={"/api/login/end_session"}>Log out</a>
       </>
     );
   }

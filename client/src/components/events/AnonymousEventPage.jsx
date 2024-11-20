@@ -22,7 +22,8 @@ export function AnonymousEventPage() {
       <div>
         {events.map((event) => (
           <p key={event.id}>
-            {event.description} - {event.location} on {event.time}
+            Description: {event.description} - Where: {event.location} - Date:{" "}
+            {event.time}
           </p>
         ))}
       </div>

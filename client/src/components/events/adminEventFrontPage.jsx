@@ -3,7 +3,7 @@ import { NewEventForm } from "../admin/newEventForm";
 import { EditEventDialog } from "../admin/editEventDialog";
 import React from "react";
 
-export function EventFrontPage({
+export function AdminEventFrontPage({
   events,
   activeEvent,
   onChangeEvent,
@@ -15,14 +15,13 @@ export function EventFrontPage({
   return (
     <div>
       <NewEventForm onAddEvent={onAddEvent} />
-      {/*Fjern denne for annonyme og brukere, kun admin kan dette*/}
       <EditEventDialog
         event={activeEvent}
         onUpdateEvent={onUpdateEvent}
         onClose={onClose}
       />
 
-      <h1>Welcome! Here are your events.</h1>
+      <h1>Welcome Admin! Here are your events.</h1>
       <EventList
         events={events}
         onEventCompleted={onEventCompleted}

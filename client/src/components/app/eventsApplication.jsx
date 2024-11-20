@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { EventFrontPage } from "../events/eventFrontPage";
+import { AdminEventFrontPage } from "../events/adminEventFrontPage";
 import { Route, Routes } from "react-router-dom";
 import { EventDetailsPage } from "../events/eventDetailsPage";
 import { AnonymousEventPage } from "../events/AnonymousEventPage";
-import "./index.css";
 import { UserEventFrontPage } from "../events/userEventFrontPage";
 import { LoginCallback } from "./loginCallback";
+import "./index.css";
 
 export function EventsApplication() {
   const [events, setEvents] = useState([]);
@@ -64,10 +64,11 @@ export function EventsApplication() {
   return (
     <Routes>
       <Route path="/" element={<AnonymousEventPage />} />
+      <Route path={"/login/:provider/callback"} element={<LoginCallback />} />
       <Route
         path={"/main"}
         element={
-          <EventFrontPage
+          <AdminEventFrontPage
             onUpdateEvent={handleUpdateEvent}
             onEventCompleted={handleEventCompleted}
             onAddEvent={handleAddEvent}
@@ -92,7 +93,7 @@ export function EventsApplication() {
         path={"/events/:id"}
         element={<EventDetailsPage events={events} />}
       />
-      <Route path={"/login/:provider/callback"} element={<LoginCallback />} />
+
       <Route path={"*"} element={<h2>Not found</h2>} />
     </Routes>
   );

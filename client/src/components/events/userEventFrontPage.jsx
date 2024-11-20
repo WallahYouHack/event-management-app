@@ -1,4 +1,4 @@
-import { EventList } from "./eventList";
+import { EventListUser } from "./eventListUser";
 import React, { useEffect, useState } from "react";
 import { LoginUserButton } from "../app/loginUserButton";
 
@@ -40,7 +40,7 @@ export function UserEventFrontPage({
         <img src={user.picture} />
         <div>
           <h1>Welcome {user.name}! Here are your events.</h1>
-          <EventList
+          <EventListUser
             events={events}
             onEventCompleted={onEventCompleted}
             onChangeEvent={onChangeEvent}
@@ -57,6 +57,7 @@ export function UserEventFrontPage({
   return (
     <div>
       <h1>Trying to log you in, please wait.</h1>
+      <p></p>
     </div>
   );
 }

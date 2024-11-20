@@ -1,5 +1,6 @@
 import express from "express";
 import { Db } from "mongodb";
+import * as events from "node:events";
 
 const cloneEvents = [];
 

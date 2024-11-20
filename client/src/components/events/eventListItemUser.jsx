@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 export function EventListItemUser({
-  event: { id, completed, description, location, time },
+  event: { id, completed, description, location, time, category },
   onCompleted,
 }) {
   return (
@@ -22,6 +22,9 @@ export function EventListItemUser({
           <br />
           <strong>Date: </strong>
           <span>{time}</span>
+          <br />
+          <strong>Category: </strong>
+          <span>{category}</span>
         </div>
       </div>
       <div>

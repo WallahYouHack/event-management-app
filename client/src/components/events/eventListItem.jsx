@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 export function EventListItem({
-  event: { id, completed, description, location, time },
+  event: { id, completed, description, location, time, category },
   onCompleted,
   onChange,
   onDelete,
@@ -16,6 +16,9 @@ export function EventListItem({
           onChange={() => onCompleted(id)}
         />
         <div>
+          <strong>Category: </strong>
+          <span>{category}</span>
+          <br />
           <strong>Description: </strong>
           <span>{description}</span>
           <br />
@@ -27,7 +30,6 @@ export function EventListItem({
         </div>
       </div>
       <div>
-        {/*Fjern denne for annonyme og brukere, kun admin kan dette*/}
         <a
           href={"#"}
           onClick={(e) => {
@@ -38,7 +40,7 @@ export function EventListItem({
           {" "}
           update{" "}
         </a>{" "}
-        -<Link to={`/events/${id}`}> details</Link>
+        -<Link to={`/events/${id}`}> details </Link>-{" "}
         <a
           href={"#"}
           onClick={(e) => {
@@ -47,7 +49,7 @@ export function EventListItem({
           }}
         >
           {" "}
-          Delete{" "}
+          delete{" "}
         </a>{" "}
       </div>
     </div>

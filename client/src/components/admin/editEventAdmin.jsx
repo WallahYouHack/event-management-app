@@ -24,7 +24,7 @@ async function handleUpdateEvent(id, eventDelta) {
 return (
   <Routes>
     <Route
-      path={"/"}
+      path={"/main"}
       element={
         <AdminEventFrontPage
           onUpdateEvent={handleUpdateEvent}

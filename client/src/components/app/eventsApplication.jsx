@@ -23,6 +23,13 @@ export function EventsApplication() {
     loadEvents();
   }, []);
 
+  async function handleDeleteEvent(id) {
+    await fetch(`/api/event/${id}`, {
+      method: "DELETE",
+    });
+    await loadEvents();
+  }
+
   async function handleAddEvent(event) {
     await fetch("/api/event", {
       method: "POST",
@@ -60,8 +67,6 @@ export function EventsApplication() {
         "Content-Type": "application/json", // Optional for DELETE, but included for consistency
       },
     });
-
-    // Reload the events after the delete request
     await loadEvents();
   }
 
@@ -84,6 +89,7 @@ export function EventsApplication() {
             onUpdateEvent={handleUpdateEvent}
             onEventCompleted={handleEventCompleted}
             onAddEvent={handleAddEvent}
+            onDeleteEvent={handleDeleteEvent}
             onChangeEvent={handleChangeEvent}
             events={events}
             activeEvent={activeEvent}

@@ -5,6 +5,7 @@ export function EventListItem({
   event: { id, completed, description, location, time },
   onCompleted,
   onChange,
+  onDelete,
 }) {
   return (
     <div>
@@ -38,6 +39,16 @@ export function EventListItem({
           update{" "}
         </a>{" "}
         -<Link to={`/events/${id}`}> details</Link>
+        <a
+          href={"#"}
+          onClick={(e) => {
+            e.preventDefault();
+            onDelete(id);
+          }}
+        >
+          {" "}
+          Delete{" "}
+        </a>{" "}
       </div>
     </div>
   );

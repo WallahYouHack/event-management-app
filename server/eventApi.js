@@ -76,5 +76,32 @@ export function eventApi(db) {
       res.status(500).send("Failed to update event");
     }
   });
+
+  router.delete("/api/event/:id", async (req, res) => {
+    const { id } = req.params;
+
+    try {
+      const result = await db
+        .collection("events")
+        .deleteOne({ id: parseInt(id) });
+
+      if (result.deletedCount === 0) {
+        res.status(404).send("Event not found"); // No document matched the `id`
+      } else {
+        // Remove the event from `cloneEvents` to keep it in sync
+        const index = cloneEvents.findIndex(
+          (event) => event.id === parseInt(id),
+        );
+        if (index > -1) {
+          cloneEvents.splice(index, 1);
+        }
+        res.sendStatus(200); // Successfully deleted
+      }
+    } catch (error) {
+      console.error("Error deleting event:", error);
+      res.status(500).send("Failed to delete event");
+    }
+  });
+
   return router;
 }

@@ -1,7 +1,12 @@
 import React from "react";
 import { EventListItem } from "./eventListItem";
 
-export function EventList({ events, onEventCompleted, onChangeEvent }) {
+export function EventList({
+  events,
+  onEventCompleted,
+  onChangeEvent,
+  onDelete,
+}) {
   return (
     <div>
       {events.map((event) => (
@@ -10,6 +15,7 @@ export function EventList({ events, onEventCompleted, onChangeEvent }) {
           event={event}
           onCompleted={onEventCompleted}
           onChange={onChangeEvent}
+          onDelete={onDelete}
         />
       ))}
     </div>

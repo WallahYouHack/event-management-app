@@ -11,6 +11,7 @@ export function AdminEventFrontPage({
   onAddEvent,
   onEventCompleted,
   onClose,
+  onDelete,
 }) {
   return (
     <div>
@@ -26,6 +27,7 @@ export function AdminEventFrontPage({
         events={events}
         onEventCompleted={onEventCompleted}
         onChangeEvent={onChangeEvent}
+        onDelete={onDelete}
       />
     </div>
   );

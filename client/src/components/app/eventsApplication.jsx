@@ -53,6 +53,18 @@ export function EventsApplication() {
     setEditingEventId(id);
   }
 
+  async function handleChangeDelete(id) {
+    await fetch(`/api/event/${id}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json", // Optional for DELETE, but included for consistency
+      },
+    });
+
+    // Reload the events after the delete request
+    await loadEvents();
+  }
+
   function handleCloseDialog() {
     setEditingEventId(undefined);
   }
@@ -76,6 +88,7 @@ export function EventsApplication() {
             events={events}
             activeEvent={activeEvent}
             onClose={handleCloseDialog}
+            onDelete={handleChangeDelete}
           />
         }
       />

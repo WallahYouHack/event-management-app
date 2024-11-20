@@ -1,6 +1,7 @@
 import { EventListUser } from "./eventListUser";
 import React, { useEffect, useState } from "react";
 import { LoginUserButton } from "../app/loginUserButton";
+import "../app/index.css";
 
 export function UserEventFrontPage({
   events,
@@ -57,7 +58,9 @@ export function UserEventFrontPage({
   return (
     <div>
       <h1>Trying to log you in, please wait.</h1>
-      <p></p>
+      <div className={"progress-container"}>
+        <div className={"progressIndicator"}></div>
+      </div>
     </div>
   );
 }

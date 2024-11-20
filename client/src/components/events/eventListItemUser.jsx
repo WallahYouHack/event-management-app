@@ -1,0 +1,32 @@
+import React from "react";
+import { Link } from "react-router-dom";
+
+export function EventListItemUser({
+  event: { id, completed, description, location, time },
+  onCompleted,
+}) {
+  return (
+    <div>
+      <div className={"eventListHeader"}>
+        <input
+          type="checkbox"
+          checked={completed}
+          onChange={() => onCompleted(id)}
+        />
+        <div>
+          <strong>Description: </strong>
+          <span>{description}</span>
+          <br />
+          <strong>Where: </strong>
+          <span>{location}</span>
+          <br />
+          <strong>Date: </strong>
+          <span>{time}</span>
+        </div>
+      </div>
+      <div>
+        <Link to={`/events/${id}`}> details</Link>
+      </div>
+    </div>
+  );
+}

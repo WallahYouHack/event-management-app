@@ -5,6 +5,9 @@ export function EditEventDialog({ event, onUpdateEvent, onClose }) {
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
   const [time, setTime] = useState("");
+  const [category, setCategory] = useState("");
+
+  const categories = ["Music", "Sports", "Education", "Technology", "Health"];
 
   useEffect(() => {
     dialogRef.current.addEventListener("close", onClose);
@@ -15,19 +18,26 @@ export function EditEventDialog({ event, onUpdateEvent, onClose }) {
       setDescription(event.description);
       setLocation(event.location);
       setTime(event.time);
+      setCategory(event.category);
       dialogRef.current.showModal();
     }
   }, [event?.id]);
 
   function handleSubmit(e) {
     e.preventDefault();
-    onUpdateEvent(event.id, { description, location, time });
+    onUpdateEvent(event.id, { category, description, location, time });
     dialogRef.current.close();
   }
 
   return (
     <dialog ref={dialogRef}>
       <form onSubmit={handleSubmit}>
+        <h2>Updating category</h2>
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+          {categories.map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
         <h2>Updating Description</h2>
         <input
           value={description}

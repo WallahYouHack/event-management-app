@@ -19,6 +19,8 @@ export function EventDetailsPage({ events }) {
         <br />
         <strong>Date: </strong>
         <span>{event.time}</span>
+        <strong>Category: </strong>
+        <span>{event.category}</span>
       </div>
       <br />
       <div>

@@ -4,19 +4,29 @@ export function NewEventForm({ onAddEvent }) {
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
   const [time, setTime] = useState("");
+  const [category, setCategory] = useState("Technology");
+
+  const categories = ["Music", "Sports", "Education", "Technology", "Health"];
 
   function handleSubmit(e) {
     e.preventDefault();
-    onAddEvent({ description, completed: false, location, time });
+    onAddEvent({ category, description, completed: false, location, time });
     setDescription("");
     setLocation("");
     setTime("");
+    setCategory("");
   }
 
   return (
     <form onSubmit={handleSubmit}>
       <h1>Add new event</h1>
       <div>
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+          {categories.map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+        <br />
         <input
           value={description}
           placeholder={"description"}
@@ -37,6 +47,7 @@ export function NewEventForm({ onAddEvent }) {
           onChange={(e) => setTime(e.target.value)}
         />
         <br />
+
         <button>Add</button>
       </div>
       <hr />

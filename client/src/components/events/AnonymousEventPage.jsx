@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { LoginUserButton } from "../app/loginUserButton";
 import { LoginAdminButton } from "../app/loginAdminButton";
+import { Link } from "react-router-dom";
 
 export function AnonymousEventPage() {
   const [events, setEvents] = useState([]);
@@ -29,7 +30,9 @@ export function AnonymousEventPage() {
       </div>
       <LoginUserButton provider={"google"}>Log in med Google</LoginUserButton>
       <br />
-      <LoginAdminButton />
+      <Link to="/main">
+        <p>Login in admin</p>
+      </Link>
     </div>
   );
 }

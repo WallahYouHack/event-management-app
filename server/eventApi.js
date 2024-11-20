@@ -14,19 +14,31 @@ export function eventApi(db) {
   });
 
   router.post("/api/event", async (req, res) => {
-    const { description, completed, location, time } = req.body;
+    const { category, description, completed, location, time } = req.body;
 
     try {
       // Use cloneEvents.length + 1 to assign a unique id
       const newId = cloneEvents.length + 1;
 
       // Insert the new event into MongoDB
-      const result = await db
-        .collection("events")
-        .insertOne({ id: newId, description, completed, location, time });
+      const result = await db.collection("events").insertOne({
+        id: newId,
+        category,
+        description,
+        completed,
+        location,
+        time,
+      });
 
       // Add the new event to cloneEvents to keep it in sync
-      cloneEvents.push({ id: newId, description, completed, location, time });
+      cloneEvents.push({
+        id: newId,
+        category,
+        description,
+        completed,
+        location,
+        time,
+      });
 
       res.status(201).send(result); // Send back the newly created event
     } catch (error) {
@@ -38,7 +50,7 @@ export function eventApi(db) {
   // make this shorter possibly-- rohit
   router.put("/api/event/:id", async (req, res) => {
     const { id } = req.params;
-    const { completed, description, location, time } = req.body;
+    const { category, completed, description, location, time } = req.body;
     try {
       // Build the update object dynamically based on provided fields
       const updateFields = {};
@@ -46,6 +58,7 @@ export function eventApi(db) {
       if (description) updateFields.description = description;
       if (location) updateFields.location = location;
       if (time) updateFields.time = time;
+      if (category) updateFields.category = category;
 
       // Use MongoDB's updateOne to update the document by `id`
       const result = await db.collection("events").updateOne(

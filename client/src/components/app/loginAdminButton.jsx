@@ -13,7 +13,7 @@ export function LoginAdminButton() {
     const parameters = {
       response_type: "token",
       scope: "profile email",
-      redirect_uri: window.location.origin + "/login/google/callback",
+      redirect_uri: window.location.origin + "/login/entraid/callback",
       client_id,
     };
     setAuthorizationUrl(

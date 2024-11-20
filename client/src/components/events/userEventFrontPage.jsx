@@ -37,7 +37,6 @@ export function UserEventFrontPage({
     return (
       <>
         <div>Email: {user.email}</div>
-
         <img src={user.picture} />
         <div>
           <h1>Welcome {user.name}! Here are your events.</h1>

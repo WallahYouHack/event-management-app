@@ -5,7 +5,10 @@ export default defineConfig({
   plugins: [reactVite()],
   server: {
     proxy: {
-      "/api": "http://localhost:3000",
+      "/api": {
+        target: "http://localhost:3000",
+        xfwd: true,
+      },
     },
   },
 });

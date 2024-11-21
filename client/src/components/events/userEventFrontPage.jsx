@@ -58,9 +58,7 @@ export function UserEventFrontPage({
   return (
     <div>
       <h1>Trying to log you in, please wait.</h1>
-      <div className={"progress-container"}>
-        <div className={"progressIndicator"}></div>
-      </div>
+      <div className={"spinner"}></div>
     </div>
   );
 }

@@ -1,0 +1,32 @@
+import React from "react";
+import { Link, useParams } from "react-router-dom";
+
+export function EventDetailsUser({ events }) {
+  const { id } = useParams();
+  const event = events.find((t) => t.id == id);
+
+  if (!event) return null;
+
+  return (
+    <div>
+      <h1>Details for {event.description}</h1>
+      <div>
+        <strong>Category: </strong>
+        <span>{event.category}</span>
+        <br />
+        <strong>Description: </strong>
+        <span>{event.description}</span>
+        <br />
+        <strong>Where: </strong>
+        <span>{event.location}</span>
+        <br />
+        <strong>Date: </strong>
+        <span>{event.time}</span>
+      </div>
+      <br />
+      <div>
+        <Link to={"/main/user"}>Show all events</Link>
+      </div>
+    </div>
+  );
+}

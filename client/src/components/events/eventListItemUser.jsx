@@ -28,7 +28,7 @@ export function EventListItemUser({
         </div>
       </div>
       <div>
-        <Link to={`/events/${id}`}> details</Link>
+        <Link to={`/events/user/${id}`}> details</Link>
       </div>
     </div>
   );

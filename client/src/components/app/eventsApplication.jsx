@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AdminEventFrontPage } from "../events/adminEventFrontPage";
 import { Route, Routes } from "react-router-dom";
 import { EventDetailsPage } from "../events/eventDetailsPage";
+import { EventDetailsUser } from "../events/eventDetailsUser";
 import { AnonymousEventPage } from "../events/AnonymousEventPage";
 import { UserEventFrontPage } from "../events/userEventFrontPage";
 import { LoginCallback } from "./loginCallback";
@@ -111,6 +112,10 @@ export function EventsApplication() {
       <Route
         path={"/events/:id"}
         element={<EventDetailsPage events={events} />}
+      />
+      <Route
+        path={"/events/user/:id"}
+        element={<EventDetailsUser events={events} />}
       />
 
       <Route path={"*"} element={<h2>Not found</h2>} />

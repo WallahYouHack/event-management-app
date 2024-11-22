@@ -2,7 +2,7 @@
 
 # PG6301 eksamen <tittel på løsningen>
 
-[Heroku](link til heroku)
+[Heroku](https://eksamen-pg6301-386f08b2574a.herokuapp.com MIDLERTIDIG)
 [Test rapport](link til testrapport)
 
 ## Egenutfylling av funksjonelle krav
@@ -17,17 +17,17 @@
 
 - [x] Oppsett av package.json, vite, express, prettier
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
-- [ ] React Router
+- [x] React Router
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
-- [ ] Express app
+- [x] Express app
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
-- [ ] Kommunikasjon mellom frontend (React) og backend (Express)
+- [x] Kommunikasjon mellom frontend (React) og backend (Express)
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [x] Deployment til Heroku
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
-- [ ] Bruk av MongoDB
+- [x] Bruk av MongoDB
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
-- [ ] OpenID Connect
+- [x] OpenID Connect
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [ ] Tester med dokumentert testdekning
   - _beskriv eventuelle mangler eller problemer for delvis uttelling_

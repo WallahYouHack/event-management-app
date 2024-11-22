@@ -146,7 +146,7 @@ app.get("/api/login/entraid/callback", async (req, res) => {
       res.cookie("access_token", access_token);
       res.cookie("discovery_endpoint", discovery_endpoint);
 
-      return res.redirect("/");
+      return res.redirect("/main");
     } else {
       return res.json({
         status: "error",

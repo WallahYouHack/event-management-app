@@ -31,9 +31,9 @@ export function AnonymousEventPage() {
       </div>
       <LoginUserButton provider={"google"}>Log in med Google</LoginUserButton>
       <br />
-      <Link to="/main">
-        <p>Login in admin</p>
-      </Link>
+      <LoginUserButton provider={"entraid"}>
+        Log in med Microsoft
+      </LoginUserButton>
     </div>
   );
 }

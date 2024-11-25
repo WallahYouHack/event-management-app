@@ -7,11 +7,11 @@
 
 ## Egenutfylling av funksjonelle krav
 
-- [ ] _legg inn krav fra eksamentekst_
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
-  -
-- [ ] _legg inn krav fra eksamentekst_
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
+- [ ] "Brukeren kan melde seg på arrangementer"
+  - vi har gjort at en bruker som logger seg inn via google kan melde seg på et event, men ikke melde seg av.
+  - det er kun checked funksjon, men ikke uncheck.
+- [ ] "Bruker skal kunne filtrere arrangement på kategori, sted, tid, og søke etter arrangement ved navn"
+  - vi har eventer med ulike kategorier, sted, tid og navn, men fikk ikke til å sortere/filtrere dem.
 
 ## Egenutfylling av tekniske krav
 

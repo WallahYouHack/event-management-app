@@ -3,7 +3,6 @@ import { NewEventForm } from "../admin/newEventForm";
 import { EditEventDialog } from "../admin/editEventDialog";
 import React, { useEffect, useState } from "react";
 import { LoginUserButton } from "../app/loginUserButton";
-import { EventListUser } from "./eventListUser";
 
 export function AdminEventFrontPage({
   events,
@@ -45,7 +44,7 @@ export function AdminEventFrontPage({
     return (
       <>
         <div>Email: {user.email}</div>
-        <img src={user.picture} />
+        <img src={user.picture} alt={"profilepicture"} />
 
         <div>
           <NewEventForm onAddEvent={onAddEvent} />
@@ -63,11 +62,18 @@ export function AdminEventFrontPage({
             onDelete={onDelete}
           />
         </div>
-
+        <br />
+        <br />
+        <br />
         <a href={"/api/login/end_session"}>Log out</a>
       </>
     );
   }
 
-  return <h1>Trying to log in you again</h1>;
+  return (
+    <div>
+      <h1>Trying to log you in, please wait.</h1>
+      <div className={"spinner"}></div>
+    </div>
+  );
 }

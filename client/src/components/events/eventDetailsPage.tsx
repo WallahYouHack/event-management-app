@@ -1,8 +1,21 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 
-export function EventDetailsUser({ events }) {
-  const { id } = useParams();
+interface Event {
+  id: string;
+  completed: boolean;
+  description: string;
+  location: string;
+  time: string;
+  category: string;
+}
+
+interface EventDetailsPageProps {
+  events: Event[];
+}
+
+export function EventDetailsPage({ events }: EventDetailsPageProps) {
+  const { id } = useParams<{ id: string }>();
   const event = events.find((t) => t.id == id);
 
   if (!event) return null;
@@ -25,7 +38,7 @@ export function EventDetailsUser({ events }) {
       </div>
       <br />
       <div>
-        <Link to={"/main/user"}>Show all events</Link>
+        <Link to={"/main"}>Show all events</Link>
       </div>
     </div>
   );

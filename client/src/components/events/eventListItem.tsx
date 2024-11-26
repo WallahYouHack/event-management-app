@@ -1,12 +1,28 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
+interface Event {
+  id: string;
+  completed: boolean;
+  description: string;
+  location: string;
+  time: string;
+  category: string;
+}
+
+interface EventListItemProps {
+  event: Event;
+  onCompleted: (id: string) => void;
+  onChange: (id: string) => void;
+  onDelete: (id: string) => void;
+}
+
 export function EventListItem({
   event: { id, completed, description, location, time, category },
   onCompleted,
   onChange,
   onDelete,
-}) {
+}: EventListItemProps) {
   return (
     <div>
       <div className={"eventListHeader"}>

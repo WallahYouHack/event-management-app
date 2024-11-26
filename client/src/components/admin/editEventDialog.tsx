@@ -1,7 +1,25 @@
 import React, { useEffect, useRef, useState } from "react";
 
-export function EditEventDialog({ event, onUpdateEvent, onClose }) {
-  const dialogRef = useRef();
+interface Event {
+  id: string;
+  description: string;
+  location: string;
+  time: string;
+  category: string;
+}
+
+interface EditEventDialogProps {
+  event?: Event; // Make the event prop optional
+  onUpdateEvent: (id: string, eventDelta: Partial<Event>) => void;
+  onClose: () => void;
+}
+
+export function EditEventDialog({
+  event,
+  onUpdateEvent,
+  onClose,
+}: EditEventDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
   const [time, setTime] = useState("");
@@ -10,8 +28,10 @@ export function EditEventDialog({ event, onUpdateEvent, onClose }) {
   const categories = ["Music", "Sports", "Education", "Technology", "Health"];
 
   useEffect(() => {
-    dialogRef.current.addEventListener("close", onClose);
-  }, []);
+    if (dialogRef.current) {
+      dialogRef.current.addEventListener("close", onClose);
+    }
+  }, [onClose]);
 
   useEffect(() => {
     if (event) {
@@ -19,14 +39,20 @@ export function EditEventDialog({ event, onUpdateEvent, onClose }) {
       setLocation(event.location);
       setTime(event.time);
       setCategory(event.category);
-      dialogRef.current.showModal();
+      if (dialogRef.current) {
+        dialogRef.current.showModal();
+      }
     }
-  }, [event?.id]);
+  }, [event]);
 
-  function handleSubmit(e) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    onUpdateEvent(event.id, { category, description, location, time });
-    dialogRef.current.close();
+    if (event) {
+      onUpdateEvent(event.id, { category, description, location, time });
+      if (dialogRef.current) {
+        dialogRef.current.close();
+      }
+    }
   }
 
   return (

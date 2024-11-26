@@ -1,20 +1,32 @@
 import React, { useState } from "react";
 
-export function NewEventForm({ onAddEvent }) {
-  const [description, setDescription] = useState("");
-  const [location, setLocation] = useState("");
-  const [time, setTime] = useState("");
-  const [category, setCategory] = useState("Technology");
+interface NewEventFormProps {
+  onAddEvent: (event: Omit<Event, "id">) => void;
+}
+
+interface Event {
+  description: string;
+  location: string;
+  time: string;
+  category: string;
+  completed: boolean;
+}
+
+export function NewEventForm({ onAddEvent }: NewEventFormProps) {
+  const [description, setDescription] = useState<string>("");
+  const [location, setLocation] = useState<string>("");
+  const [time, setTime] = useState<string>("");
+  const [category, setCategory] = useState<string>("Technology");
 
   const categories = ["Music", "Sports", "Education", "Technology", "Health"];
 
-  function handleSubmit(e) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     onAddEvent({ category, description, completed: false, location, time });
     setDescription("");
     setLocation("");
     setTime("");
-    setCategory("");
+    setCategory("Technology");
   }
 
   return (
@@ -47,7 +59,6 @@ export function NewEventForm({ onAddEvent }) {
           onChange={(e) => setTime(e.target.value)}
         />
         <br />
-
         <button>Add</button>
       </div>
       <hr />

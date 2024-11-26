@@ -1,8 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { LoginUserButton } from "../app/loginUserButton";
+import { Link } from "react-router-dom";
+
+interface Event {
+  id: string;
+  description: string;
+  location: string;
+  time: string;
+}
 
 export function AnonymousEventPage() {
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState<Event[]>([]);
 
   async function loadEvents() {
     const res = await fetch("/api/event");
@@ -27,10 +35,10 @@ export function AnonymousEventPage() {
           </p>
         ))}
       </div>
-      <LoginUserButton provider={"google"}>Log in med Google</LoginUserButton>
+      <LoginUserButton provider="google">Log in with Google</LoginUserButton>
       <br />
-      <LoginUserButton provider={"entraid"}>
-        Log in med Microsoft
+      <LoginUserButton provider="entraid">
+        Log in with Microsoft
       </LoginUserButton>
     </div>
   );

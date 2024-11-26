@@ -1,8 +1,33 @@
+import React, { useEffect, useState } from "react";
 import { EventList } from "./eventList";
 import { NewEventForm } from "../admin/newEventForm";
 import { EditEventDialog } from "../admin/editEventDialog";
-import React, { useEffect, useState } from "react";
 import { LoginUserButton } from "../app/loginUserButton";
+
+interface Event {
+  id: string;
+  completed: boolean;
+  description: string;
+  location: string;
+  time: string;
+  category: string;
+}
+
+interface User {
+  email: string;
+  picture: string;
+}
+
+interface AdminEventFrontPageProps {
+  events: Event[];
+  activeEvent: Event | undefined;
+  onChangeEvent: (id: string) => void;
+  onUpdateEvent: (id: string, eventDelta: Partial<Event>) => void;
+  onAddEvent: (event: Omit<Event, "id">) => void;
+  onEventCompleted: (id: string) => void;
+  onClose: () => void;
+  onDelete: (id: string) => void;
+}
 
 export function AdminEventFrontPage({
   events,
@@ -13,9 +38,9 @@ export function AdminEventFrontPage({
   onEventCompleted,
   onClose,
   onDelete,
-}) {
-  const [user, setUser] = useState();
-  const [error, setError] = useState();
+}: AdminEventFrontPageProps) {
+  const [user, setUser] = useState<User | undefined>();
+  const [error, setError] = useState<string | undefined>();
 
   async function loadUser() {
     const res = await fetch("/api/userinfo");
@@ -35,7 +60,9 @@ export function AdminEventFrontPage({
       <>
         <h1>Something went wrong</h1>
         <div>{error}</div>
-        <LoginUserButton />
+        <LoginUserButton provider="entraid">
+          Log in with Microsoft
+        </LoginUserButton>
       </>
     );
   }

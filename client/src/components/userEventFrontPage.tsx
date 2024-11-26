@@ -1,15 +1,36 @@
-import { EventListUser } from "./eventListUser";
 import React, { useEffect, useState } from "react";
+import { EventListUser } from "./eventListUser";
 import { LoginUserButton } from "../app/loginUserButton";
 import "../app/index.css";
+
+interface Event {
+  id: string;
+  completed: boolean;
+  description: string;
+  location: string;
+  time: string;
+  category: string;
+}
+
+interface User {
+  email: string;
+  picture: string;
+  name: string;
+}
+
+interface UserEventFrontPageProps {
+  events: Event[];
+  onChangeEvent: (id: string) => void;
+  onEventCompleted: (id: string) => void;
+}
 
 export function UserEventFrontPage({
   events,
   onChangeEvent,
   onEventCompleted,
-}) {
-  const [user, setUser] = useState();
-  const [error, setError] = useState();
+}: UserEventFrontPageProps) {
+  const [user, setUser] = useState<User | undefined>();
+  const [error, setError] = useState<string | undefined>();
 
   async function loadUser() {
     const res = await fetch("/api/userinfo");
@@ -29,7 +50,7 @@ export function UserEventFrontPage({
       <>
         <h1>Something went wrong</h1>
         <div>{error}</div>
-        <LoginUserButton />
+        <LoginUserButton provider="google">Log in with Google</LoginUserButton>
       </>
     );
   }
@@ -38,7 +59,7 @@ export function UserEventFrontPage({
     return (
       <>
         <div>Email: {user.email}</div>
-        <img src={user.picture} />
+        <img src={user.picture} alt="profile" />
         <div>
           <h1>Welcome {user.name}! Here are your events.</h1>
           <EventListUser

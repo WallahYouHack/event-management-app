@@ -7,9 +7,18 @@ import { AnonymousEventPage } from "../events/AnonymousEventPage";
 import { UserEventFrontPage } from "../events/userEventFrontPage";
 import "./index.css";
 
+interface Event {
+  id: string;
+  completed: boolean;
+  description: string;
+  location: string;
+  time: string;
+  category: string;
+}
+
 export function EventsApplication() {
-  const [events, setEvents] = useState([]);
-  const [editingEventId, setEditingEventId] = useState();
+  const [events, setEvents] = useState<Event[]>([]);
+  const [editingEventId, setEditingEventId] = useState<string | undefined>();
   const activeEvent = events.find((e) => e.id === editingEventId);
 
   async function loadEvents() {
@@ -23,7 +32,14 @@ export function EventsApplication() {
     loadEvents();
   }, []);
 
-  async function handleAddEvent(event) {
+  async function handleDeleteEvent(id: string) {
+    await fetch(`/api/event/${id}`, {
+      method: "DELETE",
+    });
+    await loadEvents();
+  }
+
+  async function handleAddEvent(event: Omit<Event, "id">) {
     await fetch("/api/event", {
       method: "POST",
       body: JSON.stringify(event),
@@ -34,7 +50,7 @@ export function EventsApplication() {
     await loadEvents();
   }
 
-  async function putEventUpdate(id, update) {
+  async function putEventUpdate(id: string, update: Partial<Event>) {
     await fetch(`/api/event/${id}`, {
       method: "PUT",
       body: JSON.stringify(update),
@@ -45,15 +61,23 @@ export function EventsApplication() {
     await loadEvents();
   }
 
-  async function handleEventCompleted(id, newCompletedState) {
-    await putEventUpdate(id, { completed: newCompletedState });
+  async function handleEventCompleted(id: string) {
+    await putEventUpdate(id, { completed: true });
   }
 
-  function handleChangeEvent(id) {
+  function handleChangeEvent(id: string) {
     setEditingEventId(id);
   }
 
-  async function handleChangeDelete(id) {
+  function handleCloseDialog() {
+    setEditingEventId(undefined);
+  }
+
+  async function handleUpdateEvent(id: string, eventDelta: Partial<Event>) {
+    await putEventUpdate(id, eventDelta);
+  }
+
+  async function handleChangeDelete(id: string) {
     await fetch(`/api/event/${id}`, {
       method: "DELETE",
       headers: {
@@ -61,14 +85,6 @@ export function EventsApplication() {
       },
     });
     await loadEvents();
-  }
-
-  function handleCloseDialog() {
-    setEditingEventId(undefined);
-  }
-
-  async function handleUpdateEvent(id, eventDelta) {
-    await putEventUpdate(id, eventDelta);
   }
 
   return (
@@ -81,11 +97,11 @@ export function EventsApplication() {
             onUpdateEvent={handleUpdateEvent}
             onEventCompleted={handleEventCompleted}
             onAddEvent={handleAddEvent}
+            onDelete={handleDeleteEvent} // Corrected prop name
             onChangeEvent={handleChangeEvent}
             events={events}
             activeEvent={activeEvent}
             onClose={handleCloseDialog}
-            onDelete={handleChangeDelete}
           />
         }
       />
@@ -95,7 +111,7 @@ export function EventsApplication() {
           <UserEventFrontPage
             onEventCompleted={handleEventCompleted}
             events={events}
-            activeEvent={activeEvent}
+            onChangeEvent={handleChangeEvent} // Ensure this prop is included
           />
         }
       />
@@ -107,7 +123,6 @@ export function EventsApplication() {
         path={"/events/user/:id"}
         element={<EventDetailsUser events={events} />}
       />
-
       <Route path={"*"} element={<h2>Not found</h2>} />
     </Routes>
   );

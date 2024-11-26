@@ -161,6 +161,7 @@ app.get("/api/login/entraid/callback", async (req, res) => {
 
 app.get("/api/login/google/callback", async (req, res) => {
   const { error, error_description, code } = req.query;
+  console.log("melding: " + error);
 
   if (error) {
     return res.json({

@@ -8,8 +8,8 @@
 ## Egenutfylling av funksjonelle krav
 
 - [ ] "Brukeren kan melde seg på arrangementer"
-  - vi har gjort at en bruker som logger seg inn via google kan melde seg på et event, men ikke melde seg av.
-  - det er kun checked funksjon, men ikke uncheck.
+  - vi har gjort at en bruker som logger seg inn via google kan melde seg på et event, men det kommer ikke opp noe synlig som bekrefter at man har meldt seg på, utenom at boxen blir checked.
+  - det er kun checked/unchecked funksjon, men admin kan ikke se oversikt over antall påmeldte eller hvem som har meldt seg på.
 - [ ] "Bruker skal kunne filtrere arrangement på kategori, sted, tid, og søke etter arrangement ved navn"
   - vi har eventer med ulike kategorier, sted, tid og navn, men fikk ikke til å sortere/filtrere dem.
 

@@ -5,13 +5,17 @@ export function EventListItemUser({
   event: { id, completed, description, location, time, category },
   onCompleted,
 }) {
+  const handleCheckboxChange = () => {
+    onCompleted(id, !completed);
+  };
+
   return (
     <div>
       <div className={"eventListHeader"}>
         <input
           type="checkbox"
           checked={completed}
-          onChange={() => onCompleted(id)}
+          onChange={handleCheckboxChange}
         />
         <div>
           <strong>Description: </strong>

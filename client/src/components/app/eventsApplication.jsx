@@ -5,7 +5,6 @@ import { EventDetailsPage } from "../events/eventDetailsPage";
 import { EventDetailsUser } from "../events/eventDetailsUser";
 import { AnonymousEventPage } from "../events/AnonymousEventPage";
 import { UserEventFrontPage } from "../events/userEventFrontPage";
-import { LoginCallback } from "./loginCallback";
 import "./index.css";
 
 export function EventsApplication() {
@@ -23,13 +22,6 @@ export function EventsApplication() {
   useEffect(() => {
     loadEvents();
   }, []);
-
-  async function handleDeleteEvent(id) {
-    await fetch(`/api/event/${id}`, {
-      method: "DELETE",
-    });
-    await loadEvents();
-  }
 
   async function handleAddEvent(event) {
     await fetch("/api/event", {
@@ -53,8 +45,8 @@ export function EventsApplication() {
     await loadEvents();
   }
 
-  async function handleEventCompleted(id) {
-    await putEventUpdate(id, { completed: true });
+  async function handleEventCompleted(id, newCompletedState) {
+    await putEventUpdate(id, { completed: newCompletedState });
   }
 
   function handleChangeEvent(id) {
@@ -65,7 +57,7 @@ export function EventsApplication() {
     await fetch(`/api/event/${id}`, {
       method: "DELETE",
       headers: {
-        "Content-Type": "application/json", // Optional for DELETE, but included for consistency
+        "Content-Type": "application/json",
       },
     });
     await loadEvents();
@@ -82,7 +74,6 @@ export function EventsApplication() {
   return (
     <Routes>
       <Route path="/" element={<AnonymousEventPage />} />
-      <Route path={"/login/:provider/callback"} element={<LoginCallback />} />
       <Route
         path={"/main"}
         element={
@@ -90,7 +81,6 @@ export function EventsApplication() {
             onUpdateEvent={handleUpdateEvent}
             onEventCompleted={handleEventCompleted}
             onAddEvent={handleAddEvent}
-            onDeleteEvent={handleDeleteEvent}
             onChangeEvent={handleChangeEvent}
             events={events}
             activeEvent={activeEvent}

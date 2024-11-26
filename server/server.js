@@ -5,14 +5,15 @@ import { MongoClient } from "mongodb";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 
+dotenv.config();
+
 const app = express();
+
 app.use(express.json());
 
 app.use(express.static("../client/dist"));
 
-const client = new MongoClient(
-  "mongodb+srv://rohit20020202:6V2u3OF16yWTUuZX@cluster0.qxhqk.mongodb.net/",
-);
+const client = new MongoClient(process.env.MONGO_URI);
 client.connect().then(async (connection) => {
   const db = connection.db("arrangement");
   const result = await db

@@ -62,7 +62,10 @@ export function EventsApplication() {
   }
 
   async function handleEventCompleted(id: string) {
-    await putEventUpdate(id, { completed: true });
+    const event = events.find((e) => e.id === id);
+    if (event) {
+      await putEventUpdate(id, { completed: !event.completed });
+    }
   }
 
   function handleChangeEvent(id: string) {
@@ -75,16 +78,6 @@ export function EventsApplication() {
 
   async function handleUpdateEvent(id: string, eventDelta: Partial<Event>) {
     await putEventUpdate(id, eventDelta);
-  }
-
-  async function handleChangeDelete(id: string) {
-    await fetch(`/api/event/${id}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    await loadEvents();
   }
 
   return (

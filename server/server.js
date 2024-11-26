@@ -88,8 +88,9 @@ app.get("/api/login/google/start", async (req, res) => {
     client_id,
     redirect_uri: req.origin + "/api/login/google/callback",
   };
-  console.log(req.origin);
+  console.log("hei:" + req.origin);
   const authorization_url = `${authorization_endpoint}?${new URLSearchParams(parameters)}`;
+  console.log("auth log:" + authorization_url);
   res.redirect(authorization_url);
 });
 

@@ -7,10 +7,16 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
+const ENTRAID_CLIENT_ID = process.env.ENTRAID_CLIENT_ID;
+const ENTRAID_CLIENT_SECRET = process.env.ENTRAID_CLIENT_SECRET;
+
 const app = express();
 
 app.use(express.json());
-
+app.use(express.json());
+app.use(cookieParser());
 app.use(express.static("../client/dist"));
 
 const client = new MongoClient(process.env.MONGO_URI);
@@ -31,16 +37,6 @@ app.use((req, res, next) => {
     next();
   }
 });
-
-dotenv.config();
-
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
-const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
-const ENTRAID_CLIENT_ID = process.env.ENTRAID_CLIENT_ID;
-const ENTRAID_CLIENT_SECRET = process.env.ENTRAID_CLIENT_SECRET;
-
-app.use(express.json());
-app.use(cookieParser());
 
 app.use((req, res, next) => {
   req.origin =

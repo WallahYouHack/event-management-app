@@ -15,6 +15,8 @@
   - det er kun checked/unchecked funksjon, men admin kan ikke se oversikt over antall påmeldte eller hvem som har meldt seg på.
 - [ ] "Bruker skal kunne filtrere arrangement på kategori, sted, tid, og søke etter arrangement ved navn"
   - vi har eventer med ulike kategorier, sted, tid og navn, men fikk ikke til å sortere/filtrere dem.
+- [ ] "En bruker som er logget inn kan klikke inn på et arrangement for å se detaljer om arrangementet"
+  - vi har gjort det slik at kategorien kommer ikke opp normalt ved første øyekast, men dersom man trykker på "details" så kommer det opp hvilken kategori dette eventet tilhører.
 
 ## Egenutfylling av tekniske krav
 

@@ -16,7 +16,7 @@ interface EventListItemUserProps {
 }
 
 export function EventListItemUser({
-  event: { id, completed, description, location, time, category },
+  event: { id, completed, description, location, time },
   onCompleted,
 }: EventListItemUserProps) {
   return (
@@ -36,9 +36,6 @@ export function EventListItemUser({
           <br />
           <strong>Date: </strong>
           <span>{time}</span>
-          <br />
-          <strong>Category: </strong>
-          <span>{category}</span>
         </div>
       </div>
       <div>

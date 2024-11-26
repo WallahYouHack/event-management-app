@@ -18,7 +18,7 @@ interface EventListItemProps {
 }
 
 export function EventListItem({
-  event: { id, completed, description, location, time, category },
+  event: { id, completed, description, location, time },
   onCompleted,
   onChange,
   onDelete,
@@ -32,9 +32,6 @@ export function EventListItem({
           onChange={() => onCompleted(id)}
         />
         <div>
-          <strong>Category: </strong>
-          <span>{category}</span>
-          <br />
           <strong>Description: </strong>
           <span>{description}</span>
           <br />

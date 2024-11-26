@@ -2,7 +2,7 @@
 
 # PG6301 eksamen <WTR-eksamen>
 
-[Heroku](https://eksamen-pg6301-386f08b2574a.herokuapp.com MIDLERTIDIG)
+[Heroku](https://eksamen-pg6301-386f08b2574a.herokuapp.com)
 [Test rapport](link til testrapport)
 [Github-repository] (https://github.com/kristiania-pg6301-2024/pg6301-exam-th0masle)
 
@@ -17,18 +17,11 @@
 ## Egenutfylling av tekniske krav
 
 - [x] Oppsett av package.json, vite, express, prettier
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [x] React Router
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [x] Express app
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [x] Kommunikasjon mellom frontend (React) og backend (Express)
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [x] Deployment til Heroku
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [x] Bruk av MongoDB
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [x] OpenID Connect
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
 - [ ] Tester med dokumentert testdekning
-  - _beskriv eventuelle mangler eller problemer for delvis uttelling_
+  - Hadde litt problemer med testing dessverre så ble ikke så mange av de.

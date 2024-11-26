@@ -62,7 +62,7 @@ app.get("/api/userinfo", async (req, res) => {
     return;
   }
 
-  res.sendStatus(401); // unauthorized
+  res.sendStatus(401);
 });
 app.post("/api/login", (req, res) => {
   const { access_token, discovery_endpoint } = req.body;
@@ -195,7 +195,7 @@ app.get("/api/login/google/callback", async (req, res) => {
       res.cookie("access_token", access_token);
       res.cookie("discovery_endpoint", discovery_endpoint);
 
-      return res.redirect("/main/user"); // funker ikke med /main/user her
+      return res.redirect("/main/user");
     } else {
       return res.json({
         status: "error",

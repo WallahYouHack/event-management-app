@@ -13,6 +13,6 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    setupFiles: "./tests/application.test.jsx",
+    // setupFiles: "./tests/application.test.jsx",
   },
 });

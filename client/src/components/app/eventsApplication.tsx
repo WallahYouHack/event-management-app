@@ -104,7 +104,7 @@ export function EventsApplication() {
           <UserEventFrontPage
             onEventCompleted={handleEventCompleted}
             events={events}
-            onChangeEvent={handleChangeEvent} // Ensure this prop is included
+            onChangeEvent={handleChangeEvent}
           />
         }
       />

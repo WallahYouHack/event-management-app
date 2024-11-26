@@ -19,7 +19,6 @@ interface EventListUserProps {
 export function EventListUser({
   events,
   onEventCompleted,
-  onChangeEvent, // This prop is not used in EventListItemUser
 }: EventListUserProps) {
   return (
     <div>
@@ -28,7 +27,6 @@ export function EventListUser({
           key={event.id}
           event={event}
           onCompleted={onEventCompleted}
-          // Remove the onChange prop as it's not defined in EventListItemUser
         />
       ))}
     </div>

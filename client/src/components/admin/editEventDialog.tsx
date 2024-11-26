@@ -9,7 +9,7 @@ interface Event {
 }
 
 interface EditEventDialogProps {
-  event?: Event; // Make the event prop optional
+  event?: Event;
   onUpdateEvent: (id: string, eventDelta: Partial<Event>) => void;
   onClose: () => void;
 }

@@ -84,7 +84,7 @@ app.get("/api/login/google/start", async (req, res) => {
   const { authorization_endpoint } = await configuration.json();
   const parameters = {
     response_type: "code",
-    scope: "openid profile email",
+    scope: "profile email",
     client_id,
     redirect_uri: req.origin + "/api/login/google/callback",
   };

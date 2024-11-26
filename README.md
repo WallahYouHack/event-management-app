@@ -1,9 +1,10 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/bjSkceGD)
 
-# PG6301 eksamen <tittel på løsningen>
+# PG6301 eksamen <WTR-eksamen>
 
 [Heroku](https://eksamen-pg6301-386f08b2574a.herokuapp.com MIDLERTIDIG)
 [Test rapport](link til testrapport)
+[Github-repository] (https://github.com/kristiania-pg6301-2024/pg6301-exam-th0masle)
 
 ## Egenutfylling av funksjonelle krav
 

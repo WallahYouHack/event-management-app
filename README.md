@@ -2,9 +2,11 @@
 
 # PG6301 eksamen <WTR-eksamen>
 
-[Heroku](https://eksamen-pg6301-386f08b2574a.herokuapp.com)
-[Test rapport](link til testrapport)
-[Github-repository] (https://github.com/kristiania-pg6301-2024/pg6301-exam-th0masle)
+## [Heroku] (https://eksamen-pg6301-386f08b2574a.herokuapp.com)
+
+## [Test rapport](link til testrapport)
+
+## [Github-repository] (https://github.com/kristiania-pg6301-2024/pg6301-exam-th0masle)
 
 ## Egenutfylling av funksjonelle krav
 

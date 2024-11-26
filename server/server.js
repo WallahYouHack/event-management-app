@@ -187,9 +187,7 @@ app.get("/api/login/google/callback", async (req, res) => {
         client_secret: GOOGLE_CLIENT_SECRET,
         code,
         redirect_uri:
-          req.protocol +
-          "://" +
-          req.headers.host +
+          "https://eksamen-pg6301-386f08b2574a.herokuapp.com" +
           "/api/login/google/callback",
       }),
     });

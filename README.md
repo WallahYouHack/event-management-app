@@ -28,4 +28,4 @@
 - [x] Bruk av MongoDB
 - [x] OpenID Connect
 - [ ] Tester med dokumentert testdekning
-  - Hadde litt problemer med testing dessverre så ble ikke så mange av de.
+  - Hadde problemer med testing dessverre så ble ikke noe av det.

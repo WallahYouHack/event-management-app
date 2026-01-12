@@ -3,4 +3,4 @@ node_modules
 /client/dist
 dist/
 dist
-coverage
+coverage.env
